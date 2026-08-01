@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6eedc" />
+    <meta
+      name="description"
+      content="今天吃什么？让外卖转盘替你做决定。支持自定义外卖选项，无需登录，打开即用。"
+    />
+    <title>今天吃什么？｜外卖转盘</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+KuaiLe&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-noise" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="外卖转盘首页">
+        <span class="brand-mark">饭</span>
+        <span>
+          <strong>饭点</strong>
+          <small>MEAL O'CLOCK</small>
+        </span>
+      </a>
+      <p class="date-stamp" id="dateStamp" aria-label="今天的日期"></p>
+    </header>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>别再纠结</span><b>◆</b><span>转一下就开饭</span><b>◆</b><span>今天也要好好吃饭</span><b>◆</b>
+        <span>别再纠结</span><b>◆</b><span>转一下就开饭</span><b>◆</b><span>今天也要好好吃饭</span><b>◆</b>
+      </div>
+    </div>
+
+    <main id="top" class="site-shell">
+      <section class="hero" aria-labelledby="pageTitle">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> 今日份世纪难题</p>
+          <h1 id="pageTitle">今天<br /><em>吃什么？</em></h1>
+          <p class="hero-note">选择困难暂停营业。<br />命运只需要你按一下。</p>
+          <span class="doodle-arrow" aria-hidden="true">↘</span>
+        </div>
+
+        <div class="wheel-stage">
+          <span class="burst-label" aria-hidden="true">转<br />它!</span>
+          <span class="spark spark-one" aria-hidden="true">✦</span>
+          <span class="spark spark-two" aria-hidden="true">✦</span>
+
+          <div class="pointer" aria-hidden="true">
+            <span></span>
+          </div>
+
+          <div class="wheel-frame" id="wheelFrame">
+            <canvas
+              id="wheelCanvas"
+              width="720"
+              height="720"
+              role="img"
+              aria-label="外卖选项转盘"
+            ></canvas>
+          </div>
+
+          <button class="spin-button" id="spinButton" type="button">
+            <span>开转</span>
+            <small>SPIN</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="decision-bar" aria-label="转盘操作">
+        <div>
+          <span class="decision-number" id="optionCount">08</span>
+          <p><strong>个候选</strong><br />总有一个对胃口</p>
+        </div>
+        <button class="primary-action" id="spinButtonSecondary" type="button">
+          <span>帮我决定</span>
+          <span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="status-copy" id="wheelStatus" role="status" aria-live="polite">转盘已经就位</p>
+      </section>
+
+      <section class="options-section" aria-labelledby="optionsTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> EDIT THE MENU</p>
+            <h2 id="optionsTitle">不爱吃的，<em>划掉。</em></h2>
+          </div>
+          <button class="text-button" id="resetButton" type="button">恢复默认菜单 ↺</button>
+        </div>
+
+        <form class="add-form" id="addForm" novalidate>
+          <label for="optionInput">加一道你想吃的</label>
+          <div class="input-row">
+            <input
+              id="optionInput"
+              name="option"
+              type="text"
+              maxlength="12"
+              autocomplete="off"
+              placeholder="例如：椰子鸡"
+              aria-describedby="formMessage"
+            />
+            <button type="submit">加入菜单 <span aria-hidden="true">＋</span></button>
+          </div>
+          <p id="formMessage" class="form-message" role="status" aria-live="polite">最多 12 个选项，每个名字不超过 12 字</p>
+        </form>
+
+        <div class="option-list" id="optionList" aria-label="当前外卖选项"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>认真吃饭，随机决定。</p>
+      <p>你的菜单只保存在自己的浏览器里 <span aria-hidden="true">●</span> 不登录，不收集</p>
+    </footer>
+
+    <dialog class="result-dialog" id="resultDialog" aria-labelledby="resultTitle">
+      <div class="receipt-edge" aria-hidden="true"></div>
+      <button class="dialog-close" id="dialogClose" type="button" aria-label="关闭结果">×</button>
+      <p class="dialog-kicker">命运已经替你选好了</p>
+      <span class="result-emoji" id="resultEmoji" aria-hidden="true">🍜</span>
+      <h2 id="resultTitle">今天就吃</h2>
+      <p class="result-name" id="resultName"></p>
+      <p class="result-caption">别反悔，现在就去下单！</p>
+      <div class="dialog-actions">
+        <button class="primary-action" id="againButton" type="button">
+          <span>再转一次</span><span class="button-arrow" aria-hidden="true">↻</span>
+        </button>
+        <button class="quiet-action" id="acceptButton" type="button">好，就吃这个</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
